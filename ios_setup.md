@@ -23,7 +23,7 @@ cd "$APPLE_DEV_TOOLS"
 At the SDK prompt, download the matching `.xip` through [Apple's downloads page](https://developer.apple.com/download/all/?q=Xcode), sign in, and accept the applicable agreement. Then rerun with the actual downloaded filename:
 
 ```bash
-XCODE_XIP="$HOME/Downloads/Xcode_27.0.xip" ./install-toolchain.sh --mode full
+XCODE_XIP="$HOME/Downloads/Xcode_27.2.xip" ./install-toolchain.sh --mode full
 ```
 
 The filename above is an example; use the version your installer requests. Open a fresh terminal if needed, then verify:
