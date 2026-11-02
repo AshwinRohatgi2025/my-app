@@ -1,0 +1,73 @@
+#!/bin/bash
+set -euo pipefail
+ROOT="$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)"
+MODE="${1:---simulator}"
+case "$MODE" in
+ --simulator|--test|--unsigned-archive|--archive) ;;
+ *) echo 'Usage: bin/build-ios [--simulator|--test|--unsigned-archive|--archive]' >&2; exit 1 ;;
+esac
+if [[ $(uname -s) != Darwin ]]; then
+ echo 'iOS builds require a Mac with Xcode. Run bin/verify-ios for static checks here.' >&2; exit 1
+fi
+for tool in xcodebuild xcrun python3; do
+ command -v "$tool" >/dev/null || { echo "Missing tool: $tool" >&2; exit 1; }
+done
+XCODE_MAJOR="$(xcodebuild -version | head -1 | awk '{print $2}' | cut -d. -f1)"
+SDK_MAJOR="$(xcrun --sdk iphoneos --show-sdk-version | cut -d. -f1)"
+if [[ "$XCODE_MAJOR" -lt 26 || "$SDK_MAJOR" -lt 26 ]]; then
+ echo 'Use Xcode 26 or newer with iOS SDK 26 or newer for the current submission requirement.' >&2; exit 1
+fi
+python3 "$ROOT/bin/verify-ios"
+BUILD="$ROOT/build/ios"
+mkdir -p "$BUILD" "$ROOT/dist/ios"
+COMMON=(-project "$ROOT/ios/Lazycord.xcodeproj" -scheme Lazycord -derivedDataPath "$BUILD/DerivedData")
+case "$MODE" in
+ --simulator)
+  xcodebuild "${COMMON[@]}" -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+  ;;
+ --test)
+  xcrun simctl list devices available --json > "$BUILD/simulators.json"
+  SIMULATOR="${SIMULATOR_UDID:-$(python3 - "$BUILD/simulators.json" <<'PY'
+import json,sys
+runtimes=json.load(open(sys.argv[1]))['devices']
+for runtime in sorted(runtimes,reverse=True):
+ if 'iOS' not in runtime:continue
+ for device in runtimes[runtime]:
+  if device.get('isAvailable') and device['name'].startswith('iPhone'):
+   print(device['udid']);raise SystemExit(0)
+raise SystemExit('No available iPhone simulator. Install an iOS simulator runtime in Xcode.')
+PY
+)}"
+  if [[ ! "$SIMULATOR" =~ ^[A-Fa-f0-9-]{36}$ ]]; then echo 'Invalid simulator UDID.' >&2; exit 1; fi
+  STATE="$(python3 - "$BUILD/simulators.json" "$SIMULATOR" <<'PY'
+import json,sys
+for devices in json.load(open(sys.argv[1]))['devices'].values():
+ for device in devices:
+  if device['udid']==sys.argv[2]:print(device['state']);raise SystemExit(0)
+raise SystemExit('The requested simulator is unavailable.')
+PY
+)"
+  if [[ "$STATE" != Booted ]]; then xcrun simctl boot "$SIMULATOR"; fi
+  xcrun simctl bootstatus "$SIMULATOR" -b
+  RESULTS="$ROOT/dist/ios/tests-$(date +%Y%m%d-%H%M%S).xcresult"
+  xcodebuild "${COMMON[@]}" -configuration Debug -destination "platform=iOS Simulator,id=$SIMULATOR" -resultBundlePath "$RESULTS" CODE_SIGNING_ALLOWED=NO test
+  ;;
+ --unsigned-archive)
+  xcodebuild "${COMMON[@]}" -configuration Release -destination 'generic/platform=iOS' -archivePath "$BUILD/Lazycord-unsigned.xcarchive" CODE_SIGNING_ALLOWED=NO archive
+  echo "Unsigned device archive: $BUILD/Lazycord-unsigned.xcarchive (cannot be submitted to the App Store)"
+  ;;
+ --archive)
+  TEAM="${LAZYCORD_DEVELOPMENT_TEAM:-}"
+  if [[ ! "$TEAM" =~ ^[A-Z0-9]{10}$ ]]; then
+   echo 'Set LAZYCORD_DEVELOPMENT_TEAM to your Apple Developer team ID; configure signing in Xcode first.' >&2; exit 1
+  fi
+  xcodebuild "${COMMON[@]}" -configuration Release -destination 'generic/platform=iOS' -archivePath "$BUILD/Lazycord.xcarchive" "DEVELOPMENT_TEAM=$TEAM" archive
+  python3 - "$BUILD/ExportOptions.plist" "$TEAM" <<'PY'
+import plistlib,sys
+with open(sys.argv[1],'wb') as output:
+ plistlib.dump({'method':'app-store-connect','destination':'export','signingStyle':'automatic','teamID':sys.argv[2],'uploadSymbols':True},output)
+PY
+  xcodebuild -exportArchive -archivePath "$BUILD/Lazycord.xcarchive" -exportOptionsPlist "$BUILD/ExportOptions.plist" -exportPath "$ROOT/dist/ios"
+  echo "Exported signed build to $ROOT/dist/ios. No upload or submission was performed."
+  ;;
+esac

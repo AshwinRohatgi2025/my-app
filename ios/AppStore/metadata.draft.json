@@ -1,0 +1,21 @@
+{
+  "status": "draft_not_submitted",
+  "name": "Lazycord",
+  "subtitle": "A quieter place to chat",
+  "primary_category": "Social Networking",
+  "description": "An unofficial client with an editor-inspired dark palette, touch navigation, locally saved channel links, appearance controls, and attachment sharing. A Discord account and internet connection are required for live conversations. Lazycord is not affiliated with or endorsed by Discord.",
+  "keywords": ["chat", "community", "theme", "monospace"],
+  "version": "0.1.0",
+  "app_icon": "../Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+  "icon_design_notes": "../Branding/README.md",
+  "publisher_name": null,
+  "support_url": null,
+  "privacy_policy_url": null,
+  "service_authorization_reference": null,
+  "privacy_labels_reviewed": false,
+  "age_rating_answers_reviewed": false,
+  "export_compliance_reviewed": false,
+  "real_device_testing_complete": false,
+  "review_notes": "ReviewNotes.md",
+  "screenshots": []
+}

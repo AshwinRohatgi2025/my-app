@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a source ZIP suitable for building on another desktop platform."""
+"""Create a source ZIP for the desktop and native iOS targets."""
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 import hashlib
@@ -10,11 +10,13 @@ name = f'lazycord-{version}'
 dist = root / 'dist'
 dist.mkdir(exist_ok=True)
 archive = dist / f'{name}-source.zip'
-sources = [root / entry for entry in ('README.md', 'LICENSE', '.gitignore', 'lazycord.pro')]
-for directory in ('src', 'bin', 'tests', 'pkgbuild', 'packaging', '.github', 'docs'):
+sources = [root / entry for entry in ('README.md', 'ios_setup.md', 'LICENSE', '.gitignore', 'lazycord.pro')]
+for directory in ('src', 'bin', 'tests', 'pkgbuild', 'packaging', '.github', 'docs', 'ios'):
     sources.extend(p for p in (root / directory).rglob('*')
                    if p.is_file() and '__pycache__' not in p.parts
-                   and p.suffix != '.pyc'
+                   and p.suffix not in {'.pyc', '.p12', '.p8', '.mobileprovision'}
+                   and not any(part in {'build', 'DerivedData', 'xcuserdata', '.build'} for part in p.relative_to(root).parts[:-1])
+                   and p.name not in {'Signing.xcconfig', 'Submission.local.json'}
                    and 'pkg' not in p.relative_to(root).parts
                    and '.pkg.tar.' not in p.name)
 with ZipFile(archive, 'w', compression=ZIP_DEFLATED, compresslevel=9) as output:

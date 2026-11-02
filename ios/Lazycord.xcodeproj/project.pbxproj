@@ -1,0 +1,611 @@
+// !$*UTF8*$!
+{
+	"archiveVersion" = 1;
+	"classes" = {
+	};
+	"objectVersion" = 56;
+	"objects" = {
+		"CA088387463EC628676AD34E" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "BrowserModel.swift";
+			"sourceTree" = "<group>";
+		};
+		"7142CFEF4C3BEF37BA3A8104" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "BrowserPolicy.swift";
+			"sourceTree" = "<group>";
+		};
+		"1037AD0256FAF94D90E882AC" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "ContentView.swift";
+			"sourceTree" = "<group>";
+		};
+		"837D1A2B3DEBB82474CC2D83" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "LazycordApp.swift";
+			"sourceTree" = "<group>";
+		};
+		"44DA17F98F5EFD19F7BB2A9A" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Preferences.swift";
+			"sourceTree" = "<group>";
+		};
+		"BE73A3E87B86F1C437FAF0AA" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "ThemeScript.swift";
+			"sourceTree" = "<group>";
+		};
+		"2CE6A5925053701A27CEFA27" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "BrowserPolicyTests.swift";
+			"sourceTree" = "<group>";
+		};
+		"06267D89525C8967D622A386" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "TouchNavigationTests.swift";
+			"sourceTree" = "<group>";
+		};
+		"FD813CF3DFBCE12DB0DAD03C" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "folder.assetcatalog";
+			"path" = "Assets.xcassets";
+			"sourceTree" = "<group>";
+		};
+		"56FF5A2786FAB9EBF5242E72" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.html";
+			"path" = "Preview.html";
+			"sourceTree" = "<group>";
+		};
+		"907F8F2576BD9AB547834961" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.xml";
+			"path" = "PrivacyInfo.xcprivacy";
+			"sourceTree" = "<group>";
+		};
+		"83B2DD26267FDE61AD8C04F2" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.css";
+			"path" = "src/theme.css";
+			"sourceTree" = "<group>";
+		};
+		"C3A91F47DEA94B963FA2CEB6" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text";
+			"path" = "LICENSE";
+			"sourceTree" = "<group>";
+		};
+		"125C3C2625F4037BE8BE57CC" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.xcconfig";
+			"path" = "Base.xcconfig";
+			"sourceTree" = "<group>";
+		};
+		"8FB10F23843891BF8ED4A34F" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.xml";
+			"path" = "Info.plist";
+			"sourceTree" = "<group>";
+		};
+		"0CDAAD7E459448A891D0D50B" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.xcconfig";
+			"path" = "Signing.example.xcconfig";
+			"sourceTree" = "<group>";
+		};
+		"AA43443EC715AAA6A7341245" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.application";
+			"includeInIndex" = 0;
+			"path" = "Lazycord.app";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"2F3BD3A26D9380B566A44F01" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.cfbundle";
+			"includeInIndex" = 0;
+			"path" = "LazycordTests.xctest";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"8B672D230A8246105001253A" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.cfbundle";
+			"includeInIndex" = 0;
+			"path" = "LazycordUITests.xctest";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"8D0680ED5A457087E774EF63" = {
+			"isa" = "PBXGroup";
+			"name" = "Products";
+			"children" = (
+				"AA43443EC715AAA6A7341245",
+				"2F3BD3A26D9380B566A44F01",
+				"8B672D230A8246105001253A",
+			);
+			"sourceTree" = "<group>";
+		};
+		"5E34062F053638D9B3E881E5" = {
+			"isa" = "PBXGroup";
+			"path" = "Lazycord";
+			"children" = (
+				"CA088387463EC628676AD34E",
+				"7142CFEF4C3BEF37BA3A8104",
+				"1037AD0256FAF94D90E882AC",
+				"837D1A2B3DEBB82474CC2D83",
+				"44DA17F98F5EFD19F7BB2A9A",
+				"BE73A3E87B86F1C437FAF0AA",
+			);
+			"sourceTree" = "<group>";
+		};
+		"5D5BBE4B7358F7726EB46143" = {
+			"isa" = "PBXGroup";
+			"path" = "LazycordTests";
+			"children" = (
+				"2CE6A5925053701A27CEFA27",
+			);
+			"sourceTree" = "<group>";
+		};
+		"279F72F6A1BD17C36D409A9C" = {
+			"isa" = "PBXGroup";
+			"path" = "LazycordUITests";
+			"children" = (
+				"06267D89525C8967D622A386",
+			);
+			"sourceTree" = "<group>";
+		};
+		"B857FDF6B683D77D0B1E7AEA" = {
+			"isa" = "PBXGroup";
+			"path" = "Resources";
+			"children" = (
+				"FD813CF3DFBCE12DB0DAD03C",
+				"56FF5A2786FAB9EBF5242E72",
+				"907F8F2576BD9AB547834961",
+			);
+			"sourceTree" = "<group>";
+		};
+		"CBAA67979CE807EC36701611" = {
+			"isa" = "PBXGroup";
+			"path" = "Config";
+			"children" = (
+				"125C3C2625F4037BE8BE57CC",
+				"8FB10F23843891BF8ED4A34F",
+				"0CDAAD7E459448A891D0D50B",
+			);
+			"sourceTree" = "<group>";
+		};
+		"EE92D3F871D7162F8BA8C66F" = {
+			"isa" = "PBXGroup";
+			"path" = "..";
+			"children" = (
+				"83B2DD26267FDE61AD8C04F2",
+				"C3A91F47DEA94B963FA2CEB6",
+			);
+			"sourceTree" = "<group>";
+		};
+		"D0B70CE274087D36F55B5472" = {
+			"isa" = "PBXGroup";
+			"children" = (
+				"5E34062F053638D9B3E881E5",
+				"5D5BBE4B7358F7726EB46143",
+				"279F72F6A1BD17C36D409A9C",
+				"B857FDF6B683D77D0B1E7AEA",
+				"CBAA67979CE807EC36701611",
+				"EE92D3F871D7162F8BA8C66F",
+				"8D0680ED5A457087E774EF63",
+			);
+			"sourceTree" = "<group>";
+		};
+		"27E0942064495C6C8F0B9D22" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"baseConfigurationReference" = "125C3C2625F4037BE8BE57CC";
+			"buildSettings" = {
+				"PRODUCT_BUNDLE_IDENTIFIER" = "app.lazycord.ios";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"INFOPLIST_FILE" = "Config/Info.plist";
+				"GENERATE_INFOPLIST_FILE" = "NO";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME" = "AccentColor";
+				"SWIFT_EMIT_LOC_STRINGS" = "YES";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"ENABLE_TESTABILITY" = "YES";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG $(inherited)";
+			};
+		};
+		"D477CFA24C38617F43EDE8DA" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"baseConfigurationReference" = "125C3C2625F4037BE8BE57CC";
+			"buildSettings" = {
+				"PRODUCT_BUNDLE_IDENTIFIER" = "app.lazycord.ios";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"INFOPLIST_FILE" = "Config/Info.plist";
+				"GENERATE_INFOPLIST_FILE" = "NO";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME" = "AccentColor";
+				"SWIFT_EMIT_LOC_STRINGS" = "YES";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+			};
+		};
+		"0611118509B07362BE70F15F" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"27E0942064495C6C8F0B9D22",
+				"D477CFA24C38617F43EDE8DA",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"202D95E2B190FBB2BAC6A388" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "CA088387463EC628676AD34E";
+		};
+		"C6894844D606B0EC24C24B58" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "7142CFEF4C3BEF37BA3A8104";
+		};
+		"6618086E0549AEC5ECC79123" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "1037AD0256FAF94D90E882AC";
+		};
+		"B7DCB205C056729D338B624A" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "837D1A2B3DEBB82474CC2D83";
+		};
+		"C5021B02903B574FDC5B50B2" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "44DA17F98F5EFD19F7BB2A9A";
+		};
+		"54B97B3218BC1431C965DEBF" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "BE73A3E87B86F1C437FAF0AA";
+		};
+		"00C6406D380CB0F85E6458D7" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"202D95E2B190FBB2BAC6A388",
+				"C6894844D606B0EC24C24B58",
+				"6618086E0549AEC5ECC79123",
+				"B7DCB205C056729D338B624A",
+				"C5021B02903B574FDC5B50B2",
+				"54B97B3218BC1431C965DEBF",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"8CA489574FDCF1F1B6D0799F" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"C07E29B5D58D76C1D0D1DC01" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "FD813CF3DFBCE12DB0DAD03C";
+		};
+		"A9A5ECFCC8F1A191675CB9C5" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "56FF5A2786FAB9EBF5242E72";
+		};
+		"2F08279849CA3D581A1FD964" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "907F8F2576BD9AB547834961";
+		};
+		"59C75CA30548137E4508CEDB" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "83B2DD26267FDE61AD8C04F2";
+		};
+		"F2C7B4141B85DD1C579ED481" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "C3A91F47DEA94B963FA2CEB6";
+		};
+		"4185A4A92F43801485AEE13D" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"C07E29B5D58D76C1D0D1DC01",
+				"A9A5ECFCC8F1A191675CB9C5",
+				"2F08279849CA3D581A1FD964",
+				"59C75CA30548137E4508CEDB",
+				"F2C7B4141B85DD1C579ED481",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"AE23058B016AACA32D021046" = {
+			"isa" = "PBXNativeTarget";
+			"name" = "Lazycord";
+			"productName" = "Lazycord";
+			"productReference" = "AA43443EC715AAA6A7341245";
+			"productType" = "com.apple.product-type.application";
+			"buildConfigurationList" = "0611118509B07362BE70F15F";
+			"buildPhases" = (
+				"00C6406D380CB0F85E6458D7",
+				"8CA489574FDCF1F1B6D0799F",
+				"4185A4A92F43801485AEE13D",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+			);
+		};
+		"C4CE4245039B1CE2BF205AE4" = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = "CA1695914FB76673BE712150";
+			"proxyType" = 1;
+			"remoteGlobalIDString" = "AE23058B016AACA32D021046";
+			"remoteInfo" = "Lazycord";
+		};
+		"E5E9F082C01F7751D94EA98A" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "AE23058B016AACA32D021046";
+			"targetProxy" = "C4CE4245039B1CE2BF205AE4";
+		};
+		"2BAF72F14D85FB6DA0EC1D0C" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"baseConfigurationReference" = "125C3C2625F4037BE8BE57CC";
+			"buildSettings" = {
+				"PRODUCT_BUNDLE_IDENTIFIER" = "app.lazycord.ios.tests";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"SDKROOT" = "iphoneos";
+				"BUNDLE_LOADER" = "$(TEST_HOST)";
+				"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/Lazycord.app/Lazycord";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"ENABLE_TESTABILITY" = "YES";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG $(inherited)";
+			};
+		};
+		"98F4F4FDA3624B1BB82CD7A1" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"baseConfigurationReference" = "125C3C2625F4037BE8BE57CC";
+			"buildSettings" = {
+				"PRODUCT_BUNDLE_IDENTIFIER" = "app.lazycord.ios.tests";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"SDKROOT" = "iphoneos";
+				"BUNDLE_LOADER" = "$(TEST_HOST)";
+				"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/Lazycord.app/Lazycord";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+			};
+		};
+		"69C054A9ADA67CB16EF29D9B" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"2BAF72F14D85FB6DA0EC1D0C",
+				"98F4F4FDA3624B1BB82CD7A1",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"C115272FA25585ADE3AED956" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "2CE6A5925053701A27CEFA27";
+		};
+		"FBDFC87182D1F5249B2276A5" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"C115272FA25585ADE3AED956",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"DF6B36FDF536754AB8F014CA" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"D1F579CBB9DBCBA4650CDA46" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"A235D7621907FAD47C08AD3A" = {
+			"isa" = "PBXNativeTarget";
+			"name" = "LazycordTests";
+			"productName" = "LazycordTests";
+			"productReference" = "2F3BD3A26D9380B566A44F01";
+			"productType" = "com.apple.product-type.bundle.unit-test";
+			"buildConfigurationList" = "69C054A9ADA67CB16EF29D9B";
+			"buildPhases" = (
+				"FBDFC87182D1F5249B2276A5",
+				"DF6B36FDF536754AB8F014CA",
+				"D1F579CBB9DBCBA4650CDA46",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+				"E5E9F082C01F7751D94EA98A",
+			);
+		};
+		"75508D2A123C9572029DB87F" = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = "CA1695914FB76673BE712150";
+			"proxyType" = 1;
+			"remoteGlobalIDString" = "AE23058B016AACA32D021046";
+			"remoteInfo" = "Lazycord";
+		};
+		"EDFB55331851258121AA3830" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "AE23058B016AACA32D021046";
+			"targetProxy" = "75508D2A123C9572029DB87F";
+		};
+		"06C15B3E47618203325BA804" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"baseConfigurationReference" = "125C3C2625F4037BE8BE57CC";
+			"buildSettings" = {
+				"PRODUCT_BUNDLE_IDENTIFIER" = "app.lazycord.ios.uitests";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"SDKROOT" = "iphoneos";
+				"TEST_TARGET_NAME" = "Lazycord";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"ENABLE_TESTABILITY" = "YES";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG $(inherited)";
+			};
+		};
+		"5DAEADF696F11477CF2B7F3D" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"baseConfigurationReference" = "125C3C2625F4037BE8BE57CC";
+			"buildSettings" = {
+				"PRODUCT_BUNDLE_IDENTIFIER" = "app.lazycord.ios.uitests";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"SDKROOT" = "iphoneos";
+				"TEST_TARGET_NAME" = "Lazycord";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+			};
+		};
+		"A8931305E30EEF212BF197A3" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"06C15B3E47618203325BA804",
+				"5DAEADF696F11477CF2B7F3D",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"7A00AA20ABD529CC24D17D3F" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "06267D89525C8967D622A386";
+		};
+		"29D8917F7BF4770AE35A9090" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"7A00AA20ABD529CC24D17D3F",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"F4C6F0B0C3A6C21FCA3A124D" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"5136B4959594245D946A4D14" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"64D50A306A6401AD1C8ECD2F" = {
+			"isa" = "PBXNativeTarget";
+			"name" = "LazycordUITests";
+			"productName" = "LazycordUITests";
+			"productReference" = "8B672D230A8246105001253A";
+			"productType" = "com.apple.product-type.bundle.ui-testing";
+			"buildConfigurationList" = "A8931305E30EEF212BF197A3";
+			"buildPhases" = (
+				"29D8917F7BF4770AE35A9090",
+				"F4C6F0B0C3A6C21FCA3A124D",
+				"5136B4959594245D946A4D14",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+				"EDFB55331851258121AA3830",
+			);
+		};
+		"3653E19417DCAD45BE9FF454" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"baseConfigurationReference" = "125C3C2625F4037BE8BE57CC";
+			"buildSettings" = {
+				"SDKROOT" = "iphoneos";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"ENABLE_TESTABILITY" = "YES";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG $(inherited)";
+			};
+		};
+		"BD5233FB3609B9D5A361B62B" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"baseConfigurationReference" = "125C3C2625F4037BE8BE57CC";
+			"buildSettings" = {
+				"SDKROOT" = "iphoneos";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+			};
+		};
+		"622CFFCFCFFE0EE116F2D9BC" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"3653E19417DCAD45BE9FF454",
+				"BD5233FB3609B9D5A361B62B",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"CA1695914FB76673BE712150" = {
+			"isa" = "PBXProject";
+			"attributes" = {
+				"LastUpgradeCheck" = "2600";
+				"BuildIndependentTargetsInParallel" = "YES";
+				"TargetAttributes" = {
+					"AE23058B016AACA32D021046" = {
+						"CreatedOnToolsVersion" = "26.0";
+					};
+					"A235D7621907FAD47C08AD3A" = {
+						"CreatedOnToolsVersion" = "26.0";
+						"TestTargetID" = "AE23058B016AACA32D021046";
+					};
+					"64D50A306A6401AD1C8ECD2F" = {
+						"CreatedOnToolsVersion" = "26.0";
+						"TestTargetID" = "AE23058B016AACA32D021046";
+					};
+				};
+			};
+			"buildConfigurationList" = "622CFFCFCFFE0EE116F2D9BC";
+			"compatibilityVersion" = "Xcode 14.0";
+			"developmentRegion" = "en";
+			"knownRegions" = (
+				"en",
+				"Base",
+			);
+			"mainGroup" = "D0B70CE274087D36F55B5472";
+			"productRefGroup" = "8D0680ED5A457087E774EF63";
+			"projectDirPath" = "";
+			"projectRoot" = "";
+			"targets" = (
+				"AE23058B016AACA32D021046",
+				"A235D7621907FAD47C08AD3A",
+				"64D50A306A6401AD1C8ECD2F",
+			);
+		};
+	};
+	"rootObject" = "CA1695914FB76673BE712150";
+}

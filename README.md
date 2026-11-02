@@ -75,6 +75,12 @@ Install Xcode, Python 3, and the Qt 6.11.2 desktop SDK with the same modules. Pu
 
 The script builds with `qmake`/`make`, bundles Qt with `macdeployqt`, verifies code signatures, runs the deployed demo and backend tests, then creates a DMG and checksum in `dist/`. Qt's SDK must contain the requested architecture; native target runners test each package in the workflow. The macOS minimum deployment target follows the selected Qt SDK rather than being lowered below Qt's supported OS.
 
+## iPhone and iPad
+
+A separate [iOS SwiftUI/WebKit target](ios/README.md) is now included at `ios/Lazycord.xcodeproj`. It uses touch navigation and includes no app-defined keyboard shortcuts or desktop shortcut/runtime code. It shares the existing CSS palette, and adds native saved channels, appearance controls, sharing and an offline sample workspace.
+
+The iOS target has an Xcode project, simulator tests, archive scripts and draft App Store materials. It has not been compiled on a Mac, signed, submitted or approved. Apple Developer signing, real-device tests, service authorization and store metadata are still required. See the iOS README for exact boundaries and commands. For testing on a USB-connected iPhone from Omarchy, follow [ios_setup.md](ios_setup.md); that xtool workflow is documented but has not been run for this app.
+
 ## Shortcuts
 
 | Shortcut | Action |

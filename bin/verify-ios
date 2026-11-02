@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Static iOS checks; this does not compile Swift or assert App Store approval."""
+from pathlib import Path
+import argparse
+import json
+import plistlib
+import re
+import struct
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parent.parent
+IOS = ROOT / 'ios'
+
+def parse_project(source):
+    source = re.sub(r'//[^\n]*', '', source)
+    lexer = re.compile(r'\s*("(?:\\.|[^"\\])*"|[{}(),;=]|[^\s{}(),;=]+)')
+    tokens = [m.group(1) for m in lexer.finditer(source)]
+    position = 0
+    def pop(expected=None):
+        nonlocal position
+        if position >= len(tokens): raise ValueError('Unexpected end of Xcode project')
+        token=tokens[position];position+=1
+        if expected and token!=expected: raise ValueError(f'Expected {expected}, found {token}')
+        return token
+    def value():
+        token=pop()
+        if token=='{':
+            result={}
+            while tokens[position]!='}':
+                key=pop();key=json.loads(key) if key.startswith('"') else key
+                pop('=');result[key]=value();pop(';')
+            pop('}');return result
+        if token=='(':
+            result=[]
+            while tokens[position]!=')':
+                result.append(value())
+                if tokens[position]==',':pop(',')
+            pop(')');return result
+        if token.startswith('"'):return json.loads(token)
+        return int(token) if token.isdecimal() else token
+    result=value()
+    if position!=len(tokens):raise ValueError('Trailing Xcode project data')
+    return result
+
+def verify():
+    project=parse_project((IOS/'Lazycord.xcodeproj/project.pbxproj').read_text())
+    objects=project['objects'];root=objects[project['rootObject']]
+    assert root['isa']=='PBXProject'
+    def refs(value):
+        if isinstance(value,dict):
+            for v in value.values():yield from refs(v)
+        elif isinstance(value,list):
+            for v in value:yield from refs(v)
+        elif isinstance(value,str) and re.fullmatch(r'[A-F0-9]{24}',value):yield value
+    for reference in refs(project):assert reference in objects,f'Unresolved project object {reference}'
+    parents={}
+    for key,obj in objects.items():
+        if obj['isa']=='PBXGroup':
+            for child in obj['children']:parents[child]=key
+    def path(key):
+        obj=objects[key]
+        if key==root['mainGroup']:return IOS
+        return path(parents[key]) / obj.get('path','')
+    targets={objects[t]['name']:objects[t] for t in root['targets']}
+    assert set(targets)=={'Lazycord','LazycordTests','LazycordUITests'}
+    app=targets['Lazycord']
+    members={}
+    for phase_id in app['buildPhases']:
+        phase=objects[phase_id]
+        members[phase['isa']]=[path(objects[f]['fileRef']).resolve() for f in phase['files']]
+    for paths in members.values():
+        for p in paths:assert p.exists(),f'Missing source/resource {p}'
+    sources=members['PBXSourcesBuildPhase'];resources=members['PBXResourcesBuildPhase']
+    assert sources and all(p.suffix=='.swift' and IOS.resolve() in p.parents for p in sources)
+    assert ROOT/'src/theme.css' in resources
+    assert not any(p.suffix in {'.qml','.cpp','.h','.mm','.cjs'} for p in sources+resources)
+    forbidden = r'\.keyboardShortcut\s*\(|UIKeyCommand|pressesBegan|\.commands\s*\{|import\s+(Qt|Carbon)|QWebEngine|PushToTalk|RegisterHotKey'
+    for p in sources:
+        assert not re.search(forbidden,p.read_text()),f'Desktop input/binding in {p}'
+    preview=(IOS/'Resources/Preview.html').read_text()
+    assert not re.search(r'keydown|keyup|ctrlKey|metaKey|keyCode|Ctrl\+|Cmd\+',preview,re.I)
+    assert 'textContent=text' in preview and 'onclick="send()"' in preview
+    for config_id in objects[app['buildConfigurationList']]['buildConfigurations']:
+        settings=objects[config_id]['buildSettings']
+        assert settings['INFOPLIST_FILE']=='Config/Info.plist'
+        assert settings['SDKROOT']=='iphoneos'
+    info=plistlib.loads((IOS/'Config/Info.plist').read_bytes())
+    assert info['CFBundleURLTypes'][0]['CFBundleURLSchemes']==['lazycord']
+    assert 'NSMicrophoneUsageDescription' in info and 'NSCameraUsageDescription' in info
+    assert 'NSAppTransportSecurity' not in info
+    assert 'UIBackgroundModes' not in info
+    privacy=plistlib.loads((IOS/'Resources/PrivacyInfo.xcprivacy').read_bytes())
+    assert privacy['NSPrivacyAccessedAPITypes']==[{'NSPrivacyAccessedAPIType':'NSPrivacyAccessedAPICategoryUserDefaults','NSPrivacyAccessedAPITypeReasons':['CA92.1']}]
+    icon=IOS/'Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png'
+    data=icon.read_bytes()
+    assert data[:8]==b'\x89PNG\r\n\x1a\n'
+    assert struct.unpack('>II',data[16:24])==(1024,1024) and data[25]==2
+    scheme=ET.parse(IOS/'Lazycord.xcodeproj/xcshareddata/xcschemes/Lazycord.xcscheme')
+    assert {r.attrib['BlueprintName'] for r in scheme.findall('.//TestableReference/BuildableReference')}=={'LazycordTests','LazycordUITests'}
+    model=(IOS/'Lazycord/BrowserModel.swift').read_text()
+    assert 'import WebKit' in model and '.websiteDataStore' in model
+    assert 'requestMediaCapturePermissionFor' in model and '.prompt : .deny' in model
+    assert 'URLSession.shared' not in model and 'Authorization' not in model
+    print(f'PASS: Xcode graph, {len(sources)} iOS-only Swift sources and all resource paths')
+    print('PASS: no app-defined shortcuts, desktop input handlers, or desktop browser runtime')
+    print('PASS: touch-only offline preview, native link policy tests and UI test target')
+    print('PASS: permission descriptions, app-specific URL scheme and required-reason declaration')
+    print('PASS: opaque RGB 1024px icon and shared Xcode test scheme')
+    print('Native Swift build, simulator/device tests, signing and App Store review remain unverified.')
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.parse_args()
+    verify()

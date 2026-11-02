@@ -1,0 +1,71 @@
+name: iOS app
+
+on:
+  push:
+    branches: ['main', 'master']
+    paths: ['ios/**', 'src/theme.css', 'bin/build-ios', 'bin/verify-ios', 'bin/generate-ios-project', '.github/workflows/ios-build.yml']
+  pull_request:
+    paths: ['ios/**', 'src/theme.css', 'bin/build-ios', 'bin/verify-ios', 'bin/generate-ios-project', '.github/workflows/ios-build.yml']
+  workflow_dispatch:
+    inputs:
+      unsigned_device_archive:
+        description: Also compile an unsigned device archive (not a submission build)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulator:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate mobile sources and resources
+        run: python3 bin/verify-ios
+      - name: Show selected Apple toolchain
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+      - name: Compile for iPhone and iPad simulator
+        run: ./bin/build-ios --simulator
+      - name: Run native policy, saved-channel and touch UI tests
+        run: ./bin/build-ios --test
+      - name: Preserve simulator results and screenshot attachments
+        if: always()
+        run: |
+          mkdir -p dist/ios
+          for result in dist/ios/*.xcresult; do
+            if [ -d "$result" ]; then
+              ditto -c -k --sequesterRsrc --keepParent "$result" "$result.zip"
+            fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-simulator-tests
+          path: dist/ios/*.xcresult.zip
+          if-no-files-found: warn
+          compression-level: 0
+
+  device:
+    if: github.event_name == 'workflow_dispatch' && inputs.unsigned_device_archive
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile physical-device archive without signing
+        run: ./bin/build-ios --unsigned-archive
+      - name: Package unsigned compilation output
+        run: ditto -c -k --sequesterRsrc --keepParent build/ios/Lazycord-unsigned.xcarchive dist/ios/Lazycord-unsigned.xcarchive.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-unsigned-device-build
+          path: dist/ios/Lazycord-unsigned.xcarchive.zip
+          if-no-files-found: error
+          compression-level: 0

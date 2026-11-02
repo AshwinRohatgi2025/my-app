@@ -6,3 +6,11 @@
 .DS_Store
 /dist/
 __pycache__/
+/ios/build/
+/ios/DerivedData/
+**/xcuserdata/
+/ios/Config/Signing.xcconfig
+/ios/AppStore/Submission.local.json
+*.p12
+*.p8
+*.mobileprovision

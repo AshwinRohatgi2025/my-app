@@ -1,0 +1,6 @@
+PASS: Xcode graph, 6 iOS-only Swift sources and all resource paths
+PASS: no app-defined shortcuts, desktop input handlers, or desktop browser runtime
+PASS: touch-only offline preview, native link policy tests and UI test target
+PASS: permission descriptions, app-specific URL scheme and required-reason declaration
+PASS: opaque RGB 1024px icon and shared Xcode test scheme
+Native Swift build, simulator/device tests, signing and App Store review remain unverified.
