@@ -1,0 +1,9 @@
+{
+    "authenticated_session_verified": false,
+    "error": "Host discord.com not found",
+    "gateway": "",
+    "http_status": 0,
+    "media_verified": false,
+    "ok": false,
+    "scope": "unauthenticated_gateway_discovery"
+}

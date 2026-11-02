@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Lazycord
+Name[da]=Lazycord
+Comment=Discord with a LazyVim aesthetic
+Comment[da]=Discord med LazyVim-udseende
+Exec=lazycord %u
+Icon=lazycord
+Terminal=false
+Categories=Network;InstantMessaging;
+StartupWMClass=lazycord
+MimeType=x-scheme-handler/lazycord;

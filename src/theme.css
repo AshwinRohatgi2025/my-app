@@ -1,0 +1,58 @@
+/* Tokyo Night / LazyVim. Semantic variables survive Discord's generated class suffixes. */
+:root, .theme-dark, .theme-light, .theme-midnight, [class*="theme-"] {
+ color-scheme: dark !important;
+ --font-primary: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, monospace !important;
+ --font-display: var(--font-primary) !important;
+ --font-code: var(--font-primary) !important;
+ --background-primary: #1a1b26 !important;
+ --background-secondary: #16161e !important;
+ --background-secondary-alt: #13131a !important;
+ --background-tertiary: #13131a !important;
+ --background-floating: #1f2335 !important;
+ --background-accent: #292e42 !important;
+ --background-base-lowest: #13131a !important;
+ --background-base-lower: #16161e !important;
+ --background-base-low: #1a1b26 !important;
+ --background-surface-high: #24283b !important;
+ --background-surface-higher: #292e42 !important;
+ --background-surface-highest: #3b4261 !important;
+ --background-mod-subtle: #24283b !important;
+ --background-modifier-hover: #24283b !important;
+ --background-modifier-active: #292e42 !important;
+ --background-modifier-selected: #292e42 !important;
+ --background-mentioned: #e0af6814 !important;
+ --background-mentioned-hover: #e0af6824 !important;
+ --channeltextarea-background: #24283b !important;
+ --text-normal: #c0caf5 !important;
+ --text-primary: #c0caf5 !important;
+ --text-secondary: #a9b1d6 !important;
+ --text-muted: #7982a9 !important;
+ --text-link: #7dcfff !important;
+ --header-primary: #c0caf5 !important;
+ --header-secondary: #a9b1d6 !important;
+ --channels-default: #9099bd !important;
+ --interactive-normal: #a9b1d6 !important;
+ --interactive-hover: #c0caf5 !important;
+ --interactive-active: #7aa2f7 !important;
+ --interactive-muted: #565f89 !important;
+ --brand-500: #7aa2f7 !important;
+ --brand-560: #6185d5 !important;
+ --brand-600: #6185d5 !important;
+ --brand-experiment: #7aa2f7 !important;
+ --status-positive: #9ece6a !important;
+ --status-danger: #f7768e !important;
+ --status-warning: #e0af68 !important;
+ --divider-subtle: #292e42 !important;
+ --border-subtle: #292e42 !important;
+ --scrollbar-auto-thumb: #3b4261 !important;
+ --scrollbar-auto-track: #16161e !important;
+ --scrollbar-thin-thumb: #3b4261 !important;
+}
+html, body { background: #1a1b26 !important; color: #c0caf5 !important; }
+body, button, input, textarea, [contenteditable="true"] { font-family: var(--font-primary) !important; }
+[class*="messageContent"] { font-size: 14px !important; line-height: 1.65 !important; }
+[class*="username"] { font-weight: 600 !important; }
+[class*="channelTextArea"] { border: 1px solid #3b4261 !important; border-radius: 4px !important; }
+[class*="channelTextArea"]:focus-within { border-color: #7aa2f7 !important; }
+[class*="sidebar_"], [class*="membersWrap_"] { border-radius: 0 !important; }
+::selection { background: #364a82 !important; color: #c0caf5 !important; }

@@ -1,0 +1,16 @@
+PASS disabled mode returns the original capture unchanged
+PASS an active raw microphone prevents late activation
+PASS pending raw capture also prevents late activation
+PASS enabled capture starts muted, opens only on hold, and mutes on release
+PASS Discord mute remains authoritative while the hotkey is held
+PASS camera tracks are preserved and video-only capture is unchanged
+PASS stopping a clone last releases the original microphone and context
+PASS an audio processing failure rejects rather than returning raw audio
+PASS a release during audio initialization still mutes the result
+PASS disabling the mode restores gain without overriding Discord mute
+PASS existing microphones in first-party child frames prevent activation
+PASS new first-party frames inherit gating and receive hold/release updates
+PASS an inaccessible first-party descendant receives release updates
+PASS a hidden raw microphone is stopped when mode activation reaches it
+PASS external account providers are never modified
+Totals: 15 passed, 0 failed

@@ -1,0 +1,20 @@
+# Outstanding live verification
+
+No live case below is marked passed. Complete each case on Windows x64, macOS ARM64 and macOS Intel using the same controlled server and two consenting test participants. Do not put Discord tokens, passwords, cookies, MFA codes, raw HAR files, message contents or personal account data in retained evidence.
+
+Record OS/version, application revision, Qt version, test date, feature, expected outcome, actual outcome, pass/fail and a reference to redacted evidence. Website availability or HTTP success alone is not feature verification.
+
+1. **Native package launch:** build via Desktop packages; launch the deployed app with no Qt SDK in PATH. Preserve the generated offline screenshot, logs and SHA-256 file. The workflow runs offline UI interactions too.
+2. **Connectivity:** run `lazycord check --json`. Preserve its JSON output. A successful check validates only the public gateway discovery response, not a user session or a WebSocket connection.
+3. **Authentication:** sign in through Discord's actual UI. Test MFA, refusal/retry, logout, restart persistence, session expiry and network interruption. Test each external account-connection provider in the shared-profile popup, including close/cancel/retry. Confirm callback completion in the correct account.
+4. **Messaging:** with participant B viewing another client, verify delivery in both directions, edits/deletes, reactions, thread creation/replies, search and permission errors. Record outcomes without retaining message bodies.
+5. **Files:** test concurrent uploads/downloads, pause/resume/cancel, folder selection, Unicode/space/# filenames, large files, network loss and permission failures. Confirm server-side receipt from participant B. Confirm default downloads do not overwrite existing files.
+6. **Notifications:** explicitly grant Discord web notification permission. Background the app, receive a mention from B, check native delivery, activation, denial and OS Do Not Disturb. Multiple-notification history/click behavior is a known limitation of the current adapter.
+7. **Background operation:** close the main window while connected. Check that the tray remains, B can still receive a call/message, reopening restores the session and quitting stops it. When a tray is unavailable, confirm closing prompts instead of leaving an inaccessible process.
+8. **Voice/video:** use two real participants, test both directions, mute/deafen, permissions, camera/microphone changes, reconnection, screen sharing and application/system audio. Confirm capture stops when disabled. Test expected codecs on each packaged Qt build.
+9. **Links:** open `lazycord://channels/<guild>/<channel>` externally after registering the app's handler. Confirm one process/profile is used and invalid links are rejected. Official Discord's other deep-link routes are outside the current implementation.
+10. **Releases:** publish a controlled test release to the chosen GitHub repository. Verify source/tag validation, newer/current/older versions, absent/private repository and network failure. Downloads currently require manual installation; no unattended update claim is valid.
+11. **Traffic:** Connection diagnostics displays in-memory origin counts. Use a local inspector separately to confirm HTTP results, Gateway connection/reconnect and media session outcomes for actual account actions. Preserve only redacted result summaries, not sensitive captures.
+12. **Remaining native gaps:** game overlay and game detection/Rich Presence are not implemented and must remain failed parity cases. Global push-to-talk now has an experimental implementation; run the live checklist in `push-to-talk.md` before marking its native/audio behavior passed. Keep these separate from foreground browser shortcuts or generic floating windows.
+
+GitHub access, native runners and controlled signed-in sessions are still required. Signing credentials belong in platform-appropriate secret storage; do not commit them or paste them into test reports.

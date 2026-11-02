@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+"$ROOT/bin/build"
+install -Dm755 "$ROOT/build/lazycord" "$HOME/.local/bin/lazycord"
+install -Dm644 "$ROOT/pkgbuild/lazycord.svg" "$HOME/.local/share/icons/hicolor/scalable/apps/lazycord.svg"
+install -Dm644 "$ROOT/LICENSE" "$HOME/.local/share/licenses/lazycord/LICENSE"
+mkdir -p "$HOME/.local/share/applications"
+sed "s|^Exec=lazycord %u$|Exec=\"$HOME/.local/bin/lazycord\" %u|" "$ROOT/pkgbuild/lazycord.desktop" > "$HOME/.local/share/applications/lazycord.desktop"
+if command -v update-desktop-database >/dev/null 2>&1; then
+ update-desktop-database "$HOME/.local/share/applications"
+fi
+printf 'Installed %s\n' "$HOME/.local/bin/lazycord"

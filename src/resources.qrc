@@ -1,0 +1,4 @@
+<RCC><qresource prefix="/">
+<file>Main.qml</file><file>microphone-gate.js</file><file>AuthWindow.qml</file><file>theme.css</file><file>demo.html</file>
+<file>i18n/da.json</file><file alias="lazycord.svg">../pkgbuild/lazycord.svg</file>
+</qresource></RCC>

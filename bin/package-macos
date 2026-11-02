@@ -1,0 +1,40 @@
+#!/bin/bash
+set -euo pipefail
+if [[ $(uname -s) != Darwin ]]; then
+  echo 'Run package-macos on a Mac with Xcode and Qt installed.' >&2
+  exit 1
+fi
+ROOT="$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)"
+ARCH="${1:-$(uname -m)}"
+case "$ARCH" in arm64|x86_64) ;; *) echo 'Architecture must be arm64 or x86_64.' >&2; exit 1 ;; esac
+for tool in qmake make macdeployqt python3 hdiutil codesign; do
+  command -v "$tool" >/dev/null || { echo "Missing tool: $tool" >&2; exit 1; }
+done
+BUILD="$ROOT/build/macos-$ARCH"
+mkdir -p "$BUILD" "$ROOT/dist"
+cd "$BUILD"
+qmake "$ROOT/lazycord.pro" CONFIG+=release CONFIG-=debug_and_release "QMAKE_APPLE_DEVICE_ARCHS=$ARCH"
+make -j"${JOBS:-4}"
+# A fresh staging directory prevents stale plugins from prior Qt deployments.
+STAGE="$(mktemp -d "$ROOT/build/package-macos.XXXXXX")"
+trap 'rm -rf "$STAGE"' EXIT
+ditto "$BUILD/lazycord.app" "$STAGE/lazycord.app"
+python3 "$ROOT/bin/package-metadata.py" "$STAGE/lazycord.app/Contents/Resources" --arch "$ARCH"
+macdeployqt "$STAGE/lazycord.app" "-qmldir=$ROOT/src" -always-overwrite -codesign=-
+codesign --verify --deep --strict "$STAGE/lazycord.app"
+QT_PREFIX="$(qmake -query QT_INSTALL_PREFIX)"
+python3 "$ROOT/bin/verify-package.py" "$STAGE/lazycord.app" --qt-prefix "$QT_PREFIX" --screenshot "$ROOT/dist/demo-macos-$ARCH.png"
+mkdir -p "$BUILD/tests"
+cd "$BUILD/tests"
+qmake "$ROOT/tests/lazycord_tests.pro" CONFIG+=release CONFIG-=debug_and_release CONFIG-=app_bundle "QMAKE_APPLE_DEVICE_ARCHS=$ARCH" DESTDIR=.
+make -j"${JOBS:-4}"
+./lazycord_tests navigationPolicy zoomBounds injectedScript qmlEnums localFilePaths qmlSyntax channelLinks authPopups gatewayResponses releaseMetadata desktopFallback pushToTalkDefaults
+./lazycord_tests interface
+VERSION="$(sed -n 's/^VERSION = //p' "$ROOT/lazycord.pro")"
+IMAGE="$ROOT/dist/lazycord-$VERSION-macos-$ARCH.dmg"
+# hdiutil needs a new output path; only replace the generated distribution file.
+rm -f "$IMAGE"
+ln -s /Applications "$STAGE/Applications"
+hdiutil create -volname Lazycord -srcfolder "$STAGE" -ov -format UDZO "$IMAGE"
+(cd "$ROOT/dist" && shasum -a 256 "$(basename "$IMAGE")") > "$IMAGE.sha256"
+printf 'Built %s\n' "$IMAGE"
