@@ -4,6 +4,11 @@ A cross-platform Discord web client in C++ and Qt Quick with a LazyVim / Tokyo N
 
 Monospace text, dark panels, blue/purple/green accents, an editor-style status line, a searchable command palette, persistent zoom, and a toggleable stylesheet. Sign in through Discord's actual website. The app never asks you to paste a token or supplies a self-bot implementation.
 
+
+##Brian-instructions
+
+Hey, Brian, make sure to click download as zip on the top right of the application and then extract the zip file. Then open up the extracted file and you should see a .exe file somewhere in the main folder (if not then its in the build subdirectory at depth 1), make sure to double click the exe file and it should open up the discord client.
+
 ## Run
 
 On the development machine, launch **Lazycord** from the app launcher, or:
